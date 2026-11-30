@@ -1,5 +1,18 @@
 # customer-service-agent
 
+## Contents
+
+- [Configuration](#configuration)
+- [Infrastructure](#infrastructure)
+  - [Create Infrastructure](#create-infrastructure)
+  - [Destroy Infrastructure](#destroy-infrastructure)
+  - [RAG v0 knowledge base](#rag-v0-knowledge-base)
+- [Tests](#tests)
+- [Known issues](#known-issues)
+  - [A message with a product question and a refund request fails in the refunds branch](#a-message-with-a-product-question-and-a-refund-request-fails-in-the-refunds-branch)
+- [Frontend](#frontend)
+- [Notebooks](#notebooks)
+
 ## Configuration
 
 Global configuration is stored in `config.json` and can be accessed by shell scripts and Python modules.
