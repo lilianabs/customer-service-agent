@@ -59,6 +59,8 @@ The router can return both `product` and `refund`. The graph then runs both bran
 - Each branch has its own reply, so the user sees both answers in one turn.
 - If the refund branch escalates, the case summary is still written, and the reply says a human will decide the refund.
 
+**Known issue (found 2026-11-27, still open):** this design does not work as written. The first branch's reply is added to the history before the next branch runs, so the history sent to Claude ends with an assistant message. Claude Sonnet 4.6 on Amazon Bedrock rejects that ("does not support assistant message prefill"). The refunds node then returns its fallback reply. The product branch fails the same way when it runs second. Only a single intent per message works. Details and workaround are in the [README](../../README.md#known-issues). The fix is an open question below.
+
 ### Reply to the user after escalation
 
 The refunds agent's reply explains the policy result: whether the order is eligible under the return policy, and that a human will decide the refund. The agent does not approve or deny the refund itself.
@@ -134,3 +136,4 @@ These options were considered for messages outside the scope. The first was chos
 - Exact values for `recursion_limit`, max request length and max tokens per call.
 - The Bedrock model ID for Amazon Nova Lite, to confirm before deployment.
 - Whether the refund branch's escalation should be confirmed with the user before it is written, when the message also has a product question.
+- How to fix the multi-intent bug (see the known issue above): give each branch a history that ends with the user's message, or add the branch replies to the history only after all branches finish. Each option changes what the refunds branch sees, so pick one and add a test that uses a model which rejects a trailing assistant message, like Bedrock does. The current fake models in `tests/` accept any order, which is why the bug got through.

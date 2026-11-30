@@ -86,6 +86,33 @@ uv run pyright --pythonpath "$(uv run which python)" services/agents
 uv run ruff check services/agents tests
 ```
 
+## Known issues
+
+### A message with a product question and a refund request fails in the refunds branch
+
+**Status:** open. Found on 2026-11-27 by running [notebooks/04_agents_walkthrough.ipynb](notebooks/04_agents_walkthrough.ipynb) (section 7).
+
+**What happens:** a message that asks a product question and also asks about an order or a refund, for example *"Does the Weekly Repair Mask work on fine hair? And where is my order AC-1002?"*, gets the product answer and then the refunds fallback: *"I couldn't check your order right now..."*. The order lookup would have worked.
+
+**Cause:** the graph runs the branches one after the other, in the order the intents appear. The product branch adds its answer to the message history first, so the history the refunds branch sends to Claude ends with an assistant message. Claude Sonnet 4.6 on Amazon Bedrock rejects that:
+
+```
+ValidationException: This model does not support assistant message prefill.
+The conversation must end with a user message.
+```
+
+The refunds node catches the error and returns `REFUNDS_FALLBACK_REPLY`. The product branch would fail the same way if it ran after another branch.
+
+**What works:** a message with only a product question, only an order or refund question, or only a general message.
+
+**Affected code:** `services/agents/agent.py`. `refunds` and `product_questions` both send the shared history, which ends with the previous branch's reply, to the model.
+
+**Why the tests missed it:** the unit tests in `tests/` use fake models that accept any message order, so the rule above is never checked.
+
+**Workaround:** ask the product question and the order or refund question in separate messages.
+
+**Fix:** not decided. The options are to give each branch a history that ends with the user's message, or to add the branch replies to the history only after all branches have finished. Either choice changes what the refunds branch sees, so it needs a decision and a test that enforces the rule. See the open questions in [ADR: Agent graph architecture](docs/adr/agent_graph.md).
+
 ## Frontend
 
 To run the static site: 

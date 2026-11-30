@@ -71,6 +71,7 @@ Each day ends with an exit check; do not start the next day until it passes, or 
 - [✓] Build the out of scope node with tests.
 - [✓] Write `rag_client` for the product information KB.
 - [✓] Write `orders_client` for the refunds agent, wire the tools for both, and write the escalation summary for a human.
+- [ ] Fix the known bug where a message with a product question and a refund or order question fails in the refunds branch (see [README known issues](../README.md#known-issues)). Add a test that a model which rejects a trailing assistant message can't break it.
 - [ ] Add a first version of short-term memory.
 - [ ] Add a first version of long-term memory if time allows.
 - [ ] Deploy the `agents` module on AgentCore.
