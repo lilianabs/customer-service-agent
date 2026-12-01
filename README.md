@@ -8,6 +8,7 @@
   - [Destroy Infrastructure](#destroy-infrastructure)
   - [RAG v0 knowledge base](#rag-v0-knowledge-base)
 - [Tests](#tests)
+- [RAG regression check](#rag-regression-check)
 - [Known issues](#known-issues)
   - [A message with a product question and a refund request fails in the refunds branch](#a-message-with-a-product-question-and-a-refund-request-fails-in-the-refunds-branch)
 - [Frontend](#frontend)
@@ -98,6 +99,25 @@ Type check and lint the agents code:
 uv run pyright --pythonpath "$(uv run which python)" services/agents
 uv run ruff check services/agents tests
 ```
+
+## RAG regression check
+
+The product questions node is checked against a frozen golden set. The baseline is the score of a known-good system, and a later run fails if any metric's mean drops by more than `max_drop` (0.05) from the baseline. Settings are in `evals/rag/product_eval_config.json`.
+
+```bash
+# Once, or when the knowledge base changes: generate the golden set (30 questions)
+uv run --all-packages --group notebook python evals/rag/build_golden_set.py
+
+# Once, on a known-good system: record the baseline
+uv run --all-packages --group notebook python evals/rag/run_product_eval.py --save-baseline
+
+# After each change to the RAG system or the product node: compare with the baseline
+uv run --all-packages --group notebook python evals/rag/run_product_eval.py
+```
+
+The check exits with 1 when a metric regresses, and 2 when the golden set or baseline is missing. Each run writes its scores to `evals/results/rag/`. The offline unit tests for the pass/fail rule are in `tests/test_rag_regression.py`.
+
+Regenerating the golden set changes the questions, so re-record the baseline after you do.
 
 ## Known issues
 

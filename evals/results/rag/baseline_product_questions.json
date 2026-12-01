@@ -1,0 +1,12 @@
+{
+  "run": "20261130_215106",
+  "golden_set": "data/eval/product_questions_golden.csv",
+  "questions": 30,
+  "metrics": {
+    "faithfulness": 0.9571851851851851,
+    "answer_relevancy": 0.7376233394295042,
+    "context_recall": 0.9777777777777777,
+    "factual_correctness": 0.6689999999999999
+  },
+  "seconds": 446
+}

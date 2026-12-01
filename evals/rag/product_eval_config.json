@@ -1,0 +1,15 @@
+{
+  "name": "product-questions-regression",
+  "description": "Regression check for the product questions node, using a frozen golden set. Settings shared by build_golden_set.py and run_product_eval.py.",
+  "judge_model": "us.amazon.nova-pro-v1:0",
+  "embedding_model": "amazon.titan-embed-text-v2:0",
+  "golden_set_path": "data/eval/product_questions_golden.csv",
+  "testset_size": 30,
+  "results_dir": "evals/results/rag",
+  "baseline_path": "evals/results/rag/baseline_product_questions.json",
+  "max_drop": 0.05,
+  "max_workers": 2,
+  "max_retries": 10,
+  "max_wait": 60,
+  "timeout": 120
+}
