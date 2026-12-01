@@ -146,6 +146,7 @@ The notebooks in `notebooks/` explore design choices before they go into the ser
 | Notebook | Purpose |
 | --- | --- |
 | `01_rag_v1_exploration.ipynb` | Explore the knowledge base, compare chunking strategies, and compare keyword, semantic and hybrid retrieval, then replay the chosen setup in OpenSearch |
+| `05_product_questions_ragas_eval.ipynb` | Generate a synthetic test set from the knowledge base with ragas, run the product questions node on it, and score the answers. Uses Amazon Bedrock (Nova Pro and Titan Text Embeddings V2) and needs AWS credentials. Run `uv sync --all-packages --group notebook` first |
 
 **Setup**
 
