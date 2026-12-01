@@ -82,9 +82,10 @@ Each day ends with an exit check; do not start the next day until it passes, or 
 
 ### Day 6: Evals, guardrails and docs
 
-- [ ] Create Evals data set for Product Information component using ragas.
+- [✓] Create Evals data set for Product Information component using ragas.
 - [ ] Create Evals data set for Refunds agent.
-- [ ] Run evals using ragas for product information component and refunds agent.
+- [✓] Run evals using ragas for product information component.
+- [✓] Run evals using ragas for refunds agent.
 - [ ] Add the guardrails: max request length, max tokens and `recursion_limit`.
 - [ ] Update the architecture diagram in the architecture doc and the README.
 
