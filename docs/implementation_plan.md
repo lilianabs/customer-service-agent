@@ -87,7 +87,7 @@ Each day ends with an exit check; do not start the next day until it passes, or 
 - [✓] Run evals using ragas for product information component.
 - [ ] Run evals using ragas for refunds agent.
 - [ ] Add the guardrails: max request length, max tokens and `recursion_limit`.
-- [ ] Update the architecture diagram in the architecture doc and the README.
+- [ ] Update the architecture diagram in the architecture doc and the README. (README updated on Dec 1, 2026; the architecture diagram is still pending.)
 
 **Exit check:** ragas results for product information and refunds are saved under `evals/results/`, the guardrails are in place, and the architecture diagram and README match the system.
 
@@ -165,7 +165,7 @@ Build v1 (OpenSearch) and v2 (S3 Vectors), then compare all three KB variants on
 - [ ] Agree the decision rule (quality, then cost, then latency) before running.
 - [ ] Run v0, v1 and v2 on the golden set, several runs per question, and save results under `evals/results/`.
 - [ ] Produce the KB results table and write the KB variant decision under `docs/`.
-- [ ] Add RAGAS to the CI/CD regression test.
+- [ ] Add RAGAS to the CI/CD regression test. (The regression script exists, `evals/rag/run_product_eval.py`; running it in CI is pending.)
 
 **Exit check:** one KB results table covers all three variants, and the KB variant decision is recorded.
 

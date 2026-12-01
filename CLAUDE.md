@@ -160,7 +160,10 @@ Source documents in `data/knowledge-base/`:
 - Updated as needed; ingest pipeline re-indexes automatically
 
 ### Golden Evaluation Set
-Not yet written; due on Day 6 of the implementation plan. Will live in `data/eval/` with questions, expected answers, and expected source documents.
+Product questions: 30 questions with reference answers and reference passages in `data/eval/product_questions_golden.csv`, generated with ragas from the knowledge base by `evals/rag/build_golden_set.py` and frozen. The refunds and agent-level golden sets are not written yet.
+
+### RAG regression check
+`evals/rag/run_product_eval.py` scores the product questions node on the golden set and fails (exit 1) if any metric's mean drops more than `max_drop` (0.05) below the baseline in `evals/results/rag/baseline_product_questions.json`. Settings are in `evals/rag/product_eval_config.json`; the judge is Amazon Nova Pro on Bedrock. Commands and technical details are in the README's "RAG regression check" section.
 
 ### Evaluation Results
 - RAG evaluation results (retrieval quality, answer quality, latency, cost): `evals/results/rag/`
@@ -182,7 +185,7 @@ Not yet written; due on Day 6 of the implementation plan. Will live in `data/eva
 
 ## Important Notes
 
-- **Current status (as of Nov 27, 2026)**: Days 1–4 of the plan are done: repo and Terraform setup, orders service deployed, managed KB v0 deployed, and the MCP server for product information and orders. Day 5 so far: the agent graph in `services/agents/agent.py` (intent router, product questions v0, refunds agent with escalation, general node), with `rag_client`, `orders_client` and the shared `mcp_client`. Known bug, not fixed: a message with a product question and a refund or order question fails in the refunds branch (see [README known issues](README.md#known-issues)). Not yet built: memory, AgentCore deployment of the agents and CloudWatch Transaction Search (rest of Day 5), golden set and ragas evals plus guardrails (Day 6), system test and web chat UI connection (Day 7), and the RAG `Retriever` interface with v1 and v2 variants (Day 8 onward).
+- **Current status (as of Dec 1, 2026)**: Days 1–4 of the plan are done: repo and Terraform setup, orders service deployed, managed KB v0 deployed, and the MCP server for product information and orders. Day 5 so far: the agent graph in `services/agents/agent.py` (intent router, product questions v0, refunds agent with escalation, general node), with `rag_client`, `orders_client` and the shared `mcp_client`, tested locally. Day 6 so far: the product questions golden set (30 questions), its baseline and the ragas regression check in `evals/rag/`. Notebooks `04_agents_walkthrough.ipynb` (runs every node) and `05_product_questions_ragas_eval.ipynb` (the ragas eval, cell by cell) are in `notebooks/`. Known bug, not fixed: a message with a product question and a refund or order question fails in the refunds branch (see [README known issues](README.md#known-issues)). Not yet built: memory, AgentCore deployment of the agents and CloudWatch Transaction Search (rest of Day 5), refunds and agent-level evals plus the max request length guardrail (Day 6), system test and web chat UI connection (Day 7), and the RAG `Retriever` interface with v1 and v2 variants (Day 8 onward). The README's "Project status" and "Pending work" sections hold the full list.
 - **Development is time-boxed**: 7-day plan in [implementation_plan.md](docs/implementation_plan.md) with clear exit checks and a cut line for scope if days slip.
 - **One environment only**: No dev/prod split.
 - **Model routing and the monitoring dashboard are out of scope** for this phase (see Roadmap in architecture.md).
